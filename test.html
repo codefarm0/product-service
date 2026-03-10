@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elasticsearch Spring Boot Thumbnail</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #1a1a2e;
+            padding: 20px;
+        }
+
+        .thumbnail {
+            width: 1280px;
+            height: 720px;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 60px 80px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .thumbnail::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 183, 77, 0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            border-radius: 50%;
+        }
+
+        .thumbnail::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(105, 179, 76, 0.1) 0%, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            border-radius: 50%;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            align-self: flex-start;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            z-index: 2;
+        }
+
+        .content {
+            z-index: 2;
+        }
+
+        .title {
+            font-size: 82px;
+            font-weight: 900;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 36px;
+            color: #a0aec0;
+            font-weight: 500;
+            margin-bottom: 40px;
+            max-width: 900px;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .tech-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px 35px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .tech-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .tech-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 900;
+        }
+
+        .elastic-icon {
+            background: linear-gradient(135deg, #FEC514 0%, #F7941D 100%);
+            color: #005571;
+        }
+
+        .spring-icon {
+            background: linear-gradient(135deg, #6DB33F 0%, #5A9E2E 100%);
+            color: white;
+        }
+
+        .tech-name {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .decorative-circles {
+            position: absolute;
+            top: 50%;
+            right: 100px;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .circle {
+            width: 300px;
+            height: 300px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .circle:nth-child(1) {
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .circle:nth-child(2) {
+            animation: pulse 4s ease-in-out infinite 1s;
+            opacity: 0.6;
+        }
+
+        .circle:nth-child(3) {
+            animation: pulse 4s ease-in-out infinite 2s;
+            opacity: 0.3;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.2;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+<div class="thumbnail">
+    <div class="badge">Tutorial</div>
+
+    <div class="content">
+        <h1 class="title">
+            <span class="highlight">Elasticsearch</span><br>
+            & Spring Boot
+        </h1>
+        <p class="subtitle">From Zero to CRUD: Build a Complete Search Solution</p>
+    </div>
+
+    <div class="tech-stack">
+        <div class="tech-item">
+            <div class="tech-icon elastic-icon">E</div>
+            <div class="tech-name">Elasticsearch</div>
+        </div>
+        <div class="tech-item">
+            <div class="tech-icon spring-icon">S</div>
+            <div class="tech-name">Spring Boot</div>
+        </div>
+    </div>
+
+    <div class="decorative-circles">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+</div>
+</body>
+</html>
